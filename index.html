@@ -1,0 +1,116 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111827"><title>Каталог моделей для резки и 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#18202d;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.hero{background:linear-gradient(125deg,#111827,#263d67);color:#fff;padding:40px max(22px,calc((100vw - 1160px)/2)) 34px}.eyebrow{font-size:12px;letter-spacing:2px;color:#b6c6e9;text-transform:uppercase}h1{font-size:clamp(27px,5vw,43px);line-height:1.14;margin:10px 0}p{margin:0;color:#cbd5e1}.stats{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap}.stats b{font-size:23px;display:block}.stats small{color:#bac8de}.wrap{max-width:1200px;margin:auto;padding:24px 20px}.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}.tools input,.tools select{width:100%;border:1px solid #dbe0e8;border-radius:12px;background:#fff;padding:14px;font:inherit;color:#1f2937}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.chip{border:1px solid #d6dce6;background:#fff;color:#26364b;border-radius:999px;padding:8px 13px;cursor:pointer;font:inherit}.chip.active{background:#1f3d76;color:#fff;border-color:#1f3d76}.bar{display:flex;justify-content:space-between;align-items:center;margin:16px 0;gap:12px;color:#5b6678}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:#fff;border:1px solid #e4e8f0;border-radius:16px;overflow:hidden;min-width:0}.thumb{height:128px;background:linear-gradient(145deg,#e7eefb,#f6f8fc);display:flex;align-items:center;justify-content:center;color:#6481b2;font-size:35px}.info{padding:15px}.name{font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.category{color:#64748b;font-size:12px;margin:7px 0 12px;min-height:32px}.badges{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:11px;background:#eff3f9;color:#355077;border-radius:5px;padding:3px 6px}.foot{color:#758195;font-size:12px;margin-top:10px}.more{display:block;margin:25px auto;border:0;background:#1f3d76;color:white;padding:13px 28px;border-radius:10px;font:inherit;cursor:pointer}.notice{font-size:13px;color:#6b7280;margin-top:26px}.empty{padding:40px 0;color:#64748b;text-align:center}@media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.hero{padding:30px 20px}.tools{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:90px}.info{padding:11px}.name{font-size:14px}.category{min-height:0}.wrap{padding:18px 12px}}@media(max-width:350px){.cards{grid-template-columns:1fr}}
+
+.photo-filter{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:#26364b;cursor:pointer}.photo-filter input{width:18px;height:18px;accent-color:#1f3d76}.cover{border:0;width:100%;padding:0;cursor:zoom-in;display:block;background:#f3f5f8}
+.cover img{display:block;width:100%;height:100%;object-fit:contain}
+.no-photo{font-size:14px;color:#516174;letter-spacing:.04em}
+.gallery{border:0;border-radius:16px;width:min(92vw,840px);max-height:90dvh;padding:14px;color:#18202d}
+.gallery::backdrop{background:#121c2cd9}
+.gallery h2{font-size:17px;margin:0 12px 0 0;overflow-wrap:anywhere}
+.gallery-top,.gallery-controls{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gallery-controls{margin-top:8px}.gallery button{min-height:44px;background:white;border:1px solid #aeb8c6;border-radius:8px;padding:4px 12px;color:#18202d}.gallery button:disabled{opacity:.42}
+#gallery-image{display:block;width:100%;height:min(68dvh,650px);object-fit:contain;margin-top:8px;background:#f3f5f8}
+.card .name,.card .category{overflow-wrap:anywhere}
+@media(max-width:500px){.gallery{padding:10px}.gallery h2{font-size:15px}#gallery-image{height:58dvh}}
+</style></head><body><header class="hero"><div class="eyebrow">Каталог для ознакомления</div><h1>Модели и чертежи</h1><p>Изучайте ассортимент до покупки. Поиск по названию, разделам и форматам.</p><div class="stats"><div><b id="total">—</b><small>групп моделей</small></div><div><b id="illustrated">—</b><small>моделей с фото</small></div><div><b>Без скачивания</b><small>публичная витрина</small></div></div><p style="margin-top:12px;color:#dbe7ff;font-size:14px">Для информации: в архиве находится <strong>47 981 файл</strong> — чертежи, модели и сопутствующие материалы.</p></header><main class="wrap"><div class="tools"><input id="search" placeholder="Поиск: шкатулка, ёлка, домик…" aria-label="Поиск моделей"><select id="section" aria-label="Раздел"><option value="">Все разделы</option></select><select id="category" aria-label="Категория"><option value="">Все категории</option></select></div><div id="filters" class="filters"></div><label class="photo-filter"><input id="only-photos" type="checkbox"> Только с фото</label><div class="bar"><span id="count">Загрузка каталога…</span><span>Только просмотр</span></div><div id="cards" class="cards"></div><div id="empty" class="empty" hidden>По запросу ничего не найдено. Попробуйте другое название или снимите фильтры.</div><button id="more" class="more" hidden>Показать ещё</button><p class="notice">Каталог составлен по названиям папок и файлов. Наличие формата указано по исходному перечню, а не по проверке содержимого. Если для модели нет фотографии, на карточке это указано.</p></main>
+<dialog id="gallery" class="gallery" aria-labelledby="gallery-title"><div class="gallery-top"><h2 id="gallery-title"></h2><button id="close-gallery" aria-label="Закрыть фото">✕</button></div><img id="gallery-image" alt=""><div class="gallery-controls"><button id="prev">Назад</button><span id="photo-count" aria-live="polite"></span><button id="next">Вперёд</button></div></dialog><script>
+let all=[], filtered=[], shown=0, onlyPhotos=false, activeFormat='', current=null, photoIndex=0, opener=null;
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('ru');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLocaleLowerCase('ru').replaceAll('ё','е');
+const pic=s=> /^\d+-\d+\.webp$/.test(s)?'p/'+s:'';
+function fill(id,items){
+ let sel=$(id), old=sel.value;
+ sel.replaceChildren(new Option(id==='section'?'Все разделы':'Все категории',''),...items.sort((a,b)=>a.localeCompare(b,'ru')).map(x=>new Option(x,x)));
+ sel.value=items.includes(old)?old:'';
+}
+function categories(){let s=$('section').value;fill('category',[...new Set(all.filter(m=>!s||m.section===s).map(m=>m.category))]);}
+function render(reset=true){
+ if(reset){
+  shown=0;
+  let q=norm($('search').value.trim()).split(/\s+/).filter(Boolean), s=$('section').value,c=$('category').value;
+  filtered=all.filter(x=>q.every(t=>x.key.includes(t))&&(!s||x.section===s)&&(!c||x.category===c)&&(!activeFormat||x.formats.includes(activeFormat))&&(!onlyPhotos||x.photos.length));
+  $('cards').textContent=''; $('count').textContent='Найдено: '+fmt.format(filtered.length); $('empty').hidden=!!filtered.length;
+ }
+ let items=filtered.slice(shown,shown+36); shown+=items.length;
+ $('cards').insertAdjacentHTML('beforeend',items.map(x=>{
+  const label=esc(x.name), a=x.photos.length, badges=x.formats.slice(0,8).map(f=>'<span class="tag">'+esc(f.toUpperCase())+'</span>').join('');
+  const head=a?'<button class="thumb cover" data-photo="'+x.id+'" aria-label="Фото: '+label+'"><img alt="" loading="lazy" decoding="async" src="'+pic(x.photos[0])+'"></button>':'<div class="thumb no-photo">Нет фото</div>';
+  return '<article class="card">'+head+'<div class="info"><div class="name">'+label+'</div><div class="category">'+esc(x.category)+'</div><div class="badges">'+badges+'</div>'+(a?'<p class="foot">Фото: '+a+'</p>':'')+'</div></article>';
+ }).join(''));
+ $('more').hidden=shown>=filtered.length;
+}
+function makeFilters(){
+ $('filters').replaceChildren(...['','cdr','dxf','stl','art','svg','ai','eps','pdf'].map(f=>{
+  const b=document.createElement('button');b.className='chip'+(f===activeFormat?' active':'');b.textContent=f?f.toUpperCase():'Все форматы';b.setAttribute('aria-pressed',String(f===activeFormat));b.onclick=()=>{activeFormat=f;makeFilters();render()};return b;
+ }));
+}
+function gallery(){
+ $('gallery-title').textContent=current.name; $('gallery-image').src=pic(current.photos[photoIndex]); $('gallery-image').alt=current.name;
+ $('photo-count').textContent=(photoIndex+1)+' из '+current.photos.length;
+ $('prev').disabled=photoIndex===0; $('next').disabled=photoIndex===current.photos.length-1;
+}
+function step(n){if(current&&photoIndex+n>=0&&photoIndex+n<current.photos.length){photoIndex+=n;gallery()}}
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-photo]'); if(!b)return; opener=b;current=all[Number(b.dataset.photo)];photoIndex=0;gallery();$('gallery').showModal();$('close-gallery').focus()});
+$('close-gallery').onclick=()=>$('gallery').close();$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('gallery').addEventListener('close',()=>{current=null;$('gallery-image').removeAttribute('src');opener?.focus()});
+$('gallery').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});
+$('only-photos').addEventListener('change',e=>{onlyPhotos=e.target.checked;render()});$('search').addEventListener('input',()=>render());$('section').addEventListener('change',()=>{categories();render()});$('category').addEventListener('change',()=>render());$('more').onclick=()=>render(false);
+// Keep the existing catalog and all its original photo references.
+Promise.all([
+ fetch('catalog.json').then(r=>{if(!r.ok)throw Error('catalog.json');return r.json()}),
+ fetch('catalog-extra.json').then(r=>{if(!r.ok)throw Error('catalog-extra.json');return r.json()})
+]).then(([data,extra])=>{
+ const key=(...parts)=>parts.map(x=>norm(String(x||'').trim())).join('|');
+ const byExact=new Map(),byLoose=new Map();
+ for(const e of extra){
+   const k=key(e.section,e.category,e.name);
+   if(!byExact.has(k))byExact.set(k,[]);
+   byExact.get(k).push(e);
+   const loose=key(e.category,e.name);
+   if(!byLoose.has(loose))byLoose.set(loose,[]);
+   byLoose.get(loose).push(e);
+ }
+ const seen=new Set();
+ const records=[];
+ function add(m,e){
+   const files=e?.files||[];
+   const formats=[...new Set([...(m.formats||[]),...files.map(f=>f.match(/\.([^.]+)$/)?.[1]?.toLowerCase()).filter(x=>['cdr','dxf','stl','art','svg','ai','eps','pdf','dwg','plt'].includes(x))])];
+   records.push({...m,formats,files,path:e?.path||'',key:norm([m.name,m.category,m.section,e?.path||'',...files].join(' '))});
+ }
+ for(const m of data){
+   const matches=byExact.get(key(m.section,m.category,m.name))||byLoose.get(key(m.category,m.name))||[];
+   const e=matches.find(x=>!seen.has(x.path));
+   if(e)seen.add(e.path);
+   // These seven numbered door files are seven separate models, not assembly parts.
+   if(e && key(e.section,e.category,e.name)===key('Файлы .stl,.art','Двери','001 Дверь')){
+     const doors=e.files.filter(f=>/^1 Дверь-[1-7]\.stl$/i.test(f));
+     if(doors.length===7){
+       for(const file of doors)add({...m,name:file.replace(/\.stl$/i,''),photos:[]},{...e,files:[file]});
+       continue;
+     }
+   }
+   add(m,e);
+ }
+ // Include folders absent from the original photo catalog without losing existing cards.
+ for(const e of extra){
+   if(seen.has(e.path))continue;
+   const formats=[...new Set(e.files.map(f=>f.match(/\.([^.]+)$/)?.[1]?.toLowerCase()).filter(x=>['cdr','dxf','stl','art','svg','ai','eps','pdf','dwg','plt'].includes(x)))];
+   if(!formats.length)continue;
+   if(key(e.section,e.category,e.name)===key('Файлы .stl,.art','Двери','001 Дверь')){
+     const doors=e.files.filter(f=>/^1 Дверь-[1-7]\.stl$/i.test(f));
+     if(doors.length===7){
+       for(const file of doors)add({name:file.replace(/\.stl$/i,''),section:e.section,category:e.category,photos:[],formats:['stl']},{...e,files:[file]});
+       continue;
+     }
+   }
+   add({name:e.name,section:e.section,category:e.category,photos:[],formats},e);
+ }
+ all=records.map((m,id)=>({...m,id}));
+ $('total').textContent=fmt.format(all.length);
+ $('illustrated').textContent=fmt.format(all.filter(m=>m.photos.length).length);
+ fill('section',[...new Set(all.map(x=>x.section))]);categories();makeFilters();render();
+}).catch(err=>{$('count').textContent='Не удалось загрузить данные: '+err.message+'. Проверьте catalog.json и catalog-extra.json.'});
+</script></body></html>
